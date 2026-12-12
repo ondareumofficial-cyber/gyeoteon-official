@@ -6,13 +6,12 @@ type LogoMarkProps = {
 };
 
 /**
- * ㄱ and ㅇ from 곁. The gold ㄱ wraps the ivory ㅇ, like two hands meeting.
- * Strokes stay thick so the mark stays readable at favicon size.
+ * A sheltering roof over two nestled curves, with a gold light where they meet.
+ * Shapes stay thick so the mark stays clear as a favicon.
  */
 export function LogoMark({ size = 48, tone = "forest", title }: LogoMarkProps) {
   const tile = tone === "forest" ? "#14532D" : "#FAF8F5";
-  const ring = tone === "forest" ? "#FAF8F5" : "#14532D";
-  const arm = "#D97706";
+  const shape = tone === "forest" ? "#FAF8F5" : "#14532D";
   const labelled = Boolean(title);
 
   return (
@@ -26,14 +25,20 @@ export function LogoMark({ size = 48, tone = "forest", title }: LogoMarkProps) {
       aria-label={title}
     >
       <rect width="64" height="64" rx="16" fill={tile} />
-      <circle cx="26" cy="38" r="13" stroke={ring} strokeWidth="5.5" />
+      <path fill={shape} d="M8 31.5C18 12 46 12 56 31.5L49.5 34.2C42 20.5 22 20.5 14.5 34.2Z" />
       <path
-        d="M12 16.5h38V50"
-        stroke={arm}
-        strokeWidth="6"
+        d="M18 52C14 40 22 34 31 38"
+        stroke={shape}
+        strokeWidth="7.2"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
+      <path
+        d="M46 52C50 40 42 34 33 38"
+        stroke={shape}
+        strokeWidth="7.2"
+        strokeLinecap="round"
+      />
+      <circle cx="32" cy="40.5" r="3.8" fill="#D97706" />
     </svg>
   );
 }

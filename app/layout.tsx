@@ -40,11 +40,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko" className={`${notoSansKr.variable} h-full`}>
       <body className="min-h-full antialiased">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
         <a className="skip-link" href="#main">
           본문으로 건너뛰기
         </a>

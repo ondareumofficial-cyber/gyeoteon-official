@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/reveal";
 import { GROUP_ENGLISH, GROUP_NAME, SLOGAN } from "@/lib/constants";
 
 const SERVICES = [
@@ -69,8 +68,7 @@ export function HomeSections() {
         </div>
       </section>
 
-      <Reveal>
-        <section id="compare" className="section no-print bg-white" aria-labelledby="compare-title">
+      <section id="compare" className="section no-print bg-white" aria-labelledby="compare-title">
           <div className="wrap">
             <p className="eyebrow">준비의 차이</p>
             <h2 id="compare-title" className="mt-3">
@@ -108,10 +106,8 @@ export function HomeSections() {
             </div>
           </div>
         </section>
-      </Reveal>
 
-      <Reveal>
-        <section id="story" className="section no-print" aria-labelledby="story-title">
+      <section id="story" className="section no-print" aria-labelledby="story-title">
           <div className="wrap story-grid">
             <div>
               <p className="eyebrow">브랜드 이야기</p>
@@ -135,10 +131,8 @@ export function HomeSections() {
             </div>
           </div>
         </section>
-      </Reveal>
 
-      <Reveal>
-        <section id="services" className="section no-print bg-white" aria-labelledby="services-title">
+      <section id="services" className="section no-print bg-white" aria-labelledby="services-title">
           <div className="wrap">
             <p className="eyebrow">세 가지 돌봄</p>
             <h2 id="services-title" className="mt-3">
@@ -160,7 +154,6 @@ export function HomeSections() {
             </ol>
           </div>
         </section>
-      </Reveal>
     </>
   );
 }
