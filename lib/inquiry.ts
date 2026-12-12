@@ -36,12 +36,12 @@ export type ValidInquiry = {
 
 export type GyeoteonInquiryPayload = {
   type: "gyeoteon_inquiry";
-  이름: string;
-  연락처: string;
-  이메일: string;
-  문의유형: InquiryType;
-  내용: string;
-  개인정보수집동의: "동의";
+  name: string;
+  phone: string;
+  category: InquiryType;
+  message: string;
+  email: string;
+  privacyConsent: "동의";
   timestamp: string;
   sourcePage: string;
 };
@@ -151,12 +151,12 @@ export function buildInquiryPayload(
   const page = stripTags(sourcePage).trim().slice(0, MAX_SOURCE_PAGE_LENGTH);
   return {
     type: "gyeoteon_inquiry",
-    이름: data.name,
-    연락처: data.phone,
-    이메일: data.email,
-    문의유형: data.inquiryType,
-    내용: data.message,
-    개인정보수집동의: "동의",
+    name: data.name,
+    phone: data.phone,
+    category: data.inquiryType,
+    message: data.message,
+    email: data.email,
+    privacyConsent: "동의",
     timestamp,
     sourcePage: page || "gyeoteon-official",
   };

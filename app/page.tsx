@@ -1,6 +1,7 @@
 import { ChecklistWidget } from "@/components/checklist-widget";
 import { HomeSections } from "@/components/home-sections";
 import { InquiryForm } from "@/components/inquiry-form";
+import { Reveal } from "@/components/reveal";
 
 export default function HomePage() {
   return (
@@ -14,8 +15,12 @@ export default function HomePage() {
         </div>
       </noscript>
       <HomeSections />
-      <ChecklistWidget />
-      <InquiryForm />
+      <Reveal>
+        <ChecklistWidget />
+      </Reveal>
+      <Reveal>
+        <InquiryForm />
+      </Reveal>
     </main>
   );
 }

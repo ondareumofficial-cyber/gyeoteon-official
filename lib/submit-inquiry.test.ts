@@ -38,15 +38,22 @@ describe("submitInquiry", () => {
     expect(result.ok).toBe(true);
     expect(send).toHaveBeenCalledOnce();
     const payload = send.mock.calls[0][0];
+    expect(payload).toEqual({
+      type: "gyeoteon_inquiry",
+      name: "김순자",
+      phone: "010-1234-5678",
+      category: "상담",
+      message: "어머니 보험 서류 정리를 함께 상담받고 싶습니다.",
+      email: "soonja@example.com",
+      privacyConsent: "동의",
+      timestamp: "2026-12-12T00:00:00.000Z",
+      sourcePage: "https://gyeoteon.example/",
+    });
     expect(payload.type).toBe("gyeoteon_inquiry");
-    expect(payload.이름).toBe("김순자");
-    expect(payload.연락처).toBe("010-1234-5678");
-    expect(payload.이메일).toBe("soonja@example.com");
-    expect(payload.문의유형).toBe("상담");
-    expect(payload.내용).toContain("상담");
-    expect(payload.개인정보수집동의).toBe("동의");
-    expect(payload.timestamp).toBe("2026-12-12T00:00:00.000Z");
-    expect(payload.sourcePage).toBe("https://gyeoteon.example/");
+    expect(payload).toHaveProperty("name");
+    expect(payload).toHaveProperty("phone");
+    expect(payload).toHaveProperty("category");
+    expect(payload).toHaveProperty("message");
     expect(storage.dump()[THROTTLE_STORAGE_KEY]).toBe(String(now));
   });
 
@@ -80,7 +87,8 @@ describe("submitInquiry", () => {
     );
     expect(later.ok).toBe(true);
     expect(send).toHaveBeenCalledTimes(2);
-    expect(send.mock.calls[1][0].문의유형).toBe("제휴");
+    expect(send.mock.calls[1][0].category).toBe("제휴");
+    expect(send.mock.calls[1][0].type).toBe("gyeoteon_inquiry");
   });
 
   it("does not send when the honeypot is filled and does not start the timer", async () => {

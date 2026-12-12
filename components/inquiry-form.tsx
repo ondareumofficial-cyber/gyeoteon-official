@@ -102,7 +102,7 @@ export function InquiryForm() {
   }
 
   return (
-    <section id="inquiry" className="no-print bg-white py-14" aria-labelledby="inquiry-title">
+    <section id="inquiry" className="section no-print bg-white" aria-labelledby="inquiry-title">
       <div className="wrap">
         <p className="m-0 font-bold text-forest">
           {GROUP_NAME}({GROUP_ENGLISH})
@@ -116,8 +116,8 @@ export function InquiryForm() {
           주세요. 그 내용은 보내지 않습니다.
         </p>
         <p className="max-w-3xl">
-          보내는 정보는 이름, 연락처, 이메일, 문의 유형, 내용, 개인정보 수집 동의, 보낸 시각, 이
-          페이지 주소입니다. 정리 체험에 적으신 내용은 포함되지 않습니다.
+          보내는 정보는 이름, 연락처, 이메일, 문의 유형, 내용, 동의 여부, 보낸 시각, 이 페이지
+          주소입니다. 정리 체험에 적으신 내용은 포함되지 않습니다.
         </p>
 
         <form ref={formRef} className="relative mt-6 grid max-w-3xl gap-5" noValidate onSubmit={onSubmit}>

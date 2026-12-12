@@ -137,7 +137,7 @@ export function ChecklistWidget() {
   const rows = summary ? summaryRows(summary) : [];
 
   return (
-    <section id="checklist" className="py-14" aria-labelledby="checklist-title">
+    <section id="checklist" className="section" aria-labelledby="checklist-title">
       <div className="wrap">
         <div className="no-print">
           <h2 id="checklist-title">나만의 웰다잉·중요 정보 정리 체험하기</h2>

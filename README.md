@@ -67,7 +67,7 @@ Apps Script 주소를 바꿀 때만 Vercel 환경 변수 `NEXT_PUBLIC_APPS_SCRIP
 - `credentials: omit`
 - 15초 제한
 
-본문 JSON 키는 `type`(`gyeoteon_inquiry`), `이름`, `연락처`, `이메일`, `문의유형`(`상담` 또는 `제휴`), `내용`, `개인정보수집동의`(`동의`), `timestamp`, `sourcePage`입니다.
+본문 JSON에는 `type`(`gyeoteon_inquiry`), `name`, `phone`, `category`(`상담` 또는 `제휴`), `message`가 들어갑니다. 함께 보내는 키는 `email`, `privacyConsent`(`동의`), `timestamp`, `sourcePage`입니다.
 
 숨은 칸(honeypot, `leave_blank`)에 값이 있으면 보내지 않습니다. 같은 브라우저에서는 10초 안에 다시 보내지 못하며, 시각은 `localStorage` 키 `gyeoteon.inquiry.lastSubmitAt`에 남아 새로고침으로 우회되지 않습니다. 그 사이 보내기 버튼은 비활성화됩니다.
 

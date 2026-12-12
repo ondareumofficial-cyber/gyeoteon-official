@@ -10,6 +10,7 @@ export const SLOGAN =
 export const SITE_TITLE = "곁에온 GYEOTEON | 온곁그룹 시니어 웰다잉 정리";
 
 export const NAV_ITEMS = [
+  { href: "#compare", label: "준비의 차이" },
   { href: "#story", label: "브랜드 이야기" },
   { href: "#services", label: "세 가지 돌봄" },
   { href: "#checklist", label: "정리 체험" },
