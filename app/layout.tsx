@@ -1,0 +1,52 @@
+import type { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans_KR } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { SITE_TITLE, SLOGAN } from "@/lib/constants";
+import "./globals.css";
+
+const notoSansKr = Noto_Sans_KR({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-noto",
+  adjustFontFallback: true,
+});
+
+export const metadata: Metadata = {
+  title: SITE_TITLE,
+  description: SLOGAN,
+  applicationName: "곁에온 GYEOTEON",
+  authors: [{ name: "온곁그룹" }],
+  openGraph: {
+    title: SITE_TITLE,
+    description: SLOGAN,
+    locale: "ko_KR",
+    type: "website",
+    siteName: "곁에온 GYEOTEON",
+  },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#14532D",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="ko" className={`${notoSansKr.variable} h-full`}>
+      <body className="min-h-full antialiased">
+        <a className="skip-link" href="#main">
+          본문으로 건너뛰기
+        </a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
