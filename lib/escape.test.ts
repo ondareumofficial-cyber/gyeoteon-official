@@ -20,7 +20,16 @@ describe("escapeHtml", () => {
 });
 
 describe("summary output", () => {
-  const keys = ["finance", "subscriptions", "locations", "message"] as const;
+  const keys = [
+    "finance",
+    "subscriptions",
+    "digital",
+    "petName",
+    "petSpecies",
+    "petCarePerson",
+    "vetClinic",
+    "message",
+  ] as const;
 
   it("escapes user text in the generated HTML for every checklist field", () => {
     for (const key of keys) {
@@ -42,6 +51,6 @@ describe("summary output", () => {
     const text = buildSummaryText(draft, "2026년 12월 12일");
     expect(text.startsWith("\uFEFF")).toBe(true);
     expect(text).toContain("첫 줄\n<script>alert(1)</script>");
-    expect(text).toContain("서버로 전송되지 않았습니다");
+    expect(text).toContain("가족 안심 인계 정리표");
   });
 });

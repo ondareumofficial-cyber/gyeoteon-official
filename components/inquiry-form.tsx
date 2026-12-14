@@ -282,7 +282,7 @@ export function InquiryForm() {
             </p>
           ) : null}
 
-          <button type="submit" className="btn btn-gold" disabled={locked}>
+          <button type="submit" className="btn btn-primary" disabled={locked}>
             {pending ? "보내는 중입니다" : block.disabled ? block.message : "문의 보내기"}
           </button>
           <p className="m-0">

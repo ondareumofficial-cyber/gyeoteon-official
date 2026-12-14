@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { LogoLockup } from "@/components/logo";
-import { GROUP_ENGLISH, GROUP_NAME, NAV_ITEMS } from "@/lib/constants";
+import { NAV_ITEMS } from "@/lib/constants";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -23,12 +23,10 @@ export function SiteHeader() {
 
   return (
     <header id="top" className="site-header no-print">
-      <div className="gold-bar" />
       <div className="wrap header-bar">
         <a href="#main" className="logo-link" aria-label="곁에온 GYEOTEON, 첫 화면">
           <LogoLockup />
         </a>
-        <p className="header-group">{GROUP_NAME}({GROUP_ENGLISH})</p>
         <nav className="desk-nav" aria-label="주요 메뉴">
           {NAV_ITEMS.map((item) => (
             <a key={item.href} className="nav-text" href={item.href}>

@@ -9,11 +9,21 @@ export type SummaryRow = {
 const EMPTY_CELL = "적지 않음";
 
 export function summaryRows(draft: ChecklistDraft): SummaryRow[] {
+  const pet = [
+    draft.petName.trim() ? `이름: ${draft.petName.trim()}` : "",
+    draft.petSpecies.trim() ? `종류: ${draft.petSpecies.trim()}` : "",
+    draft.petCarePerson.trim() ? `돌봄: ${draft.petCarePerson.trim()}` : "",
+    draft.vetClinic.trim() ? `동물병원: ${draft.vetClinic.trim()}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
   return [
-    { label: "금융·보험 기관 목록", value: draft.finance },
-    { label: "정기구독·자동이체 목록", value: draft.subscriptions },
-    { label: "중요 서류·디지털 기기 보관 위치 힌트", value: draft.locations },
-    { label: "가족에게 남기는 당부 메시지", value: draft.message },
+    { label: "01 금융·보험 위치", value: draft.finance },
+    { label: "02 정기구독·자동이체", value: draft.subscriptions },
+    { label: "03 디지털 인계", value: draft.digital },
+    { label: "03 반려동물", value: pet },
+    { label: "04 가족에게 남기는 당부", value: draft.message },
   ];
 }
 
@@ -22,10 +32,6 @@ export function displayCell(value: string): string {
   return trimmed.length > 0 ? trimmed : EMPTY_CELL;
 }
 
-/**
- * Standalone HTML file. Every user-controlled string goes through escapeHtml.
- * Do not inject this string with dangerouslySetInnerHTML.
- */
 export function buildSummaryHtml(draft: ChecklistDraft, generatedAtLabel: string): string {
   const rows = summaryRows(draft)
     .map((row) => {
@@ -39,35 +45,25 @@ export function buildSummaryHtml(draft: ChecklistDraft, generatedAtLabel: string
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>곁에온 정리 요약</title>
+<title>가족 안심 인계 정리표</title>
 <style>
-  body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #faf8f5; color: #1c1917; font-size: 18px; line-height: 1.7; margin: 24px; }
-  h1 { color: #14532d; font-size: 32px; }
-  p { font-size: 18px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; }
-  th, td { border: 2px solid #14532d; padding: 12px 14px; vertical-align: top; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
-  th { width: 34%; background: #14532d; color: #faf8f5; }
+  body { font-family: sans-serif; color: #0f172a; font-size: 18px; line-height: 1.7; margin: 24px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #0f172a; padding: 12px; vertical-align: top; text-align: left; white-space: pre-wrap; }
 </style>
 </head>
 <body>
-<h1>곁에온 웰다잉·중요 정보 정리 요약</h1>
-<p>만든 시각: ${escapeHtml(generatedAtLabel)}</p>
-<p>이 파일은 이 기기에서만 만들어졌습니다. 서버로 전송되지 않았습니다. 비밀번호 원문, 주민등록번호, 계좌번호, 카드번호는 적지 않습니다.</p>
-<table>
-<thead><tr><th scope="col">구분</th><th scope="col">적어 둔 내용</th></tr></thead>
-<tbody>${rows}</tbody>
-</table>
+<h1>가족 안심 인계 정리표</h1>
+<p>작성일: ${escapeHtml(generatedAtLabel)}</p>
+<table><tbody>${rows}</tbody></table>
 </body>
 </html>`;
 }
 
 export function buildSummaryText(draft: ChecklistDraft, generatedAtLabel: string): string {
   const lines = [
-    "곁에온 웰다잉·중요 정보 정리 요약",
-    `만든 시각: ${stripControlChars(generatedAtLabel)}`,
-    "이 파일은 이 기기에서만 만들어졌습니다. 서버로 전송되지 않았습니다.",
-    "비밀번호 원문, 주민등록번호, 계좌번호, 카드번호는 적지 않습니다.",
+    "가족 안심 인계 정리표",
+    `작성일: ${stripControlChars(generatedAtLabel)}`,
     "",
   ];
   for (const row of summaryRows(draft)) {

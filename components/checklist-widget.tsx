@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
-import { MAX_CHECKLIST_LENGTH } from "@/lib/constants";
-import type { ChecklistDraft } from "@/lib/checklist";
+import type { ChecklistDraft, ChecklistField } from "@/lib/checklist";
 import {
   deleteChecklist,
   getChecklistServerSnapshot,
@@ -10,43 +9,38 @@ import {
   saveChecklist,
   subscribeChecklist,
 } from "@/lib/checklist-store";
-import { findDraftSensitive, findSensitiveData } from "@/lib/sensitive";
-import { buildSummaryHtml, buildSummaryText, displayCell, summaryRows } from "@/lib/summary";
+import { findDraftSensitive, findSensitiveData, type SensitiveFinding } from "@/lib/sensitive";
+import { displayCell, summaryRows } from "@/lib/summary";
 
 const STEPS: Array<{
-  key: keyof ChecklistDraft;
+  tab: string;
   title: string;
-  short: string;
   guide: string;
-  placeholder: string;
+  fields: ChecklistField[];
 }> = [
   {
-    key: "finance",
-    title: "금융·보험 기관 목록",
-    short: "금융·보험",
-    guide: "거래하는 은행, 보험사, 연금 이름을 한 줄에 하나씩 적어 주세요. 계좌번호와 주민등록번호는 적지 마세요.",
-    placeholder: "예: 국민은행\n예: 삼성생명\n예: 국민연금",
+    tab: "1단계 금융·보험",
+    title: "금융·보험",
+    guide: "이용 중인 은행·보험사 이름과 서류가 있는 위치만 적어 주세요. 계좌번호와 비밀번호는 적지 않습니다.",
+    fields: ["finance"],
   },
   {
-    key: "subscriptions",
-    title: "정기구독·자동이체 목록",
-    short: "구독·이체",
-    guide: "매달 빠지는 요금의 이름만 적어 주세요. 카드번호는 적지 마세요.",
-    placeholder: "예: 휴대폰 요금\n예: 넷플릭스\n예: 신문 구독",
+    tab: "2단계 구독·자동이체",
+    title: "구독·자동이체",
+    guide: "해지가 필요한 정기 결제의 이름만 적어 주세요. 카드번호는 적지 않습니다.",
+    fields: ["subscriptions"],
   },
   {
-    key: "locations",
-    title: "중요 서류·디지털 기기 보관 위치 힌트",
-    short: "보관 위치",
-    guide: "서류와 기기가 어디에 있는지만 적어 주세요. 비밀번호 원문 대신 보관 위치 힌트만 남깁니다.",
-    placeholder: "예: 등기 서류는 안방 서랍 오른쪽\n예: 휴대폰은 거실 서랍, 잠금 힌트는 수첩 첫 페이지",
+    tab: "3단계 디지털·반려동물",
+    title: "디지털·반려동물",
+    guide: "휴대폰과 클라우드를 어떻게 정리할지, 반려동물을 누가 돌볼지만 적어 주세요.",
+    fields: ["digital", "petName", "petSpecies", "petCarePerson", "vetClinic"],
   },
   {
-    key: "message",
-    title: "가족에게 남기는 당부 메시지",
-    short: "당부 메시지",
-    guide: "장례의 바람, 전하고 싶은 말, 부탁을 편하게 적어 주세요.",
-    placeholder: "예: 장례는 조용히 해 주세요.\n예: 반려묘 나비는 동생에게 부탁합니다.",
+    tab: "4단계 가족 당부",
+    title: "가족 당부",
+    guide: "장례 의향과 가족에게 전할 말을 적어 주세요.",
+    fields: ["message"],
   },
 ];
 
@@ -54,21 +48,17 @@ function formatSeoul(date: Date): string {
   return new Intl.DateTimeFormat("ko-KR", {
     timeZone: "Asia/Seoul",
     dateStyle: "long",
-    timeStyle: "short",
   }).format(date);
 }
 
-function downloadFile(filename: string, content: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.rel = "noopener";
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  URL.revokeObjectURL(url);
+function findingIn(draft: ChecklistDraft, fields: readonly ChecklistField[]): SensitiveFinding | null {
+  for (const field of fields) {
+    const found = findSensitiveData(draft[field]);
+    if (found) {
+      return found;
+    }
+  }
+  return null;
 }
 
 export function ChecklistWidget() {
@@ -78,148 +68,192 @@ export function ChecklistWidget() {
     getChecklistServerSnapshot,
   );
   const [stepIndex, setStepIndex] = useState(0);
-  const [summary, setSummary] = useState<ChecklistDraft | null>(null);
+  const [documentDraft, setDocumentDraft] = useState<ChecklistDraft | null>(null);
   const [madeAt, setMadeAt] = useState("");
   const [status, setStatus] = useState("");
-  const fieldRef = useRef<HTMLTextAreaElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const step = STEPS[stepIndex];
-  const warning = findSensitiveData(draft[step.key]);
+  const warning = findingIn(draft, step.fields);
 
-  function update(key: keyof ChecklistDraft, value: string) {
+  function update(key: ChecklistField, value: string) {
     saveChecklist({ ...getChecklistSnapshot(), [key]: value });
-    setSummary(null);
+    setDocumentDraft(null);
     setStatus("");
   }
 
   function go(next: number) {
     if (warning) {
-      fieldRef.current?.focus();
+      const field = panelRef.current?.querySelector("textarea, input");
+      if (field instanceof HTMLElement) {
+        field.focus();
+      }
       return;
     }
     setStepIndex(next);
-    window.requestAnimationFrame(() => fieldRef.current?.focus());
   }
 
-  function generate() {
+  function complete() {
     const current = getChecklistSnapshot();
     const blocked = findDraftSensitive(current);
     if (blocked) {
-      const index = STEPS.findIndex((item) => findSensitiveData(current[item.key]));
+      const index = STEPS.findIndex((item) => findingIn(current, item.fields));
       if (index >= 0) {
         setStepIndex(index);
       }
-      setStatus("민감한 정보를 지운 뒤에 요약표를 만들 수 있습니다.");
+      setStatus("민감한 정보를 지운 뒤에 정리표를 만들 수 있습니다.");
       return;
     }
-    if (STEPS.every((item) => current[item.key].trim().length === 0)) {
-      setStatus("한 곳이라도 적어 주시면 요약표를 만들어 드립니다.");
+    const hasText = Object.values(current).some((value) => value.trim().length > 0);
+    if (!hasText) {
+      setStatus("한 곳이라도 적어 주시면 정리표를 만들어 드립니다.");
       return;
     }
-    setSummary(current);
+    setDocumentDraft(current);
     setMadeAt(formatSeoul(new Date()));
-    setStatus("요약표를 만들었습니다. 인쇄하거나 이 기기에 저장할 수 있습니다.");
+    setStatus("가족 안심 인계 정리표를 만들었습니다. 인쇄하거나 PDF로 저장할 수 있습니다.");
   }
 
   function reset() {
     const confirmed = window.confirm(
-      "이 기기에 저장된 정리 내용을 삭제할까요? 삭제하면 되돌릴 수 없습니다.",
+      "이 기기에 저장된 정리표를 모두 지울까요? 지운 뒤에는 되돌릴 수 없습니다.",
     );
     if (!confirmed) {
       return;
     }
     deleteChecklist();
-    setSummary(null);
+    setDocumentDraft(null);
     setMadeAt("");
     setStepIndex(0);
-    setStatus("이 기기의 정리 내용을 삭제했습니다.");
+    setStatus("정리표를 초기화했습니다.");
   }
 
-  const rows = summary ? summaryRows(summary) : [];
-
   return (
-    <section id="checklist" className="section" aria-labelledby="checklist-title">
-      <div className="wrap">
-        <div className="no-print">
-          <h2 id="checklist-title">나만의 웰다잉·중요 정보 정리 체험하기</h2>
-          <div className="note mt-5">
-            <p className="m-0 font-bold">이 내용은 이 기기에만 저장됩니다.</p>
-            <p className="mb-0 mt-2">
-              입력하신 내용은 지금 쓰는 기기의 브라우저(localStorage)에만 남습니다. 곁에온 서버로
-              전송되지 않습니다. 다른 기기와 공유되지 않으며, 브라우저 기록을 지우면 함께 사라집니다.
-              공용 컴퓨터라면 마치신 뒤 반드시 아래 삭제 버튼을 눌러 주세요.
-            </p>
-          </div>
-
-          <ol className="mt-6 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((item, index) => (
-              <li key={item.key} className="m-0">
-                <button
-                  type="button"
-                  className={index === stepIndex ? "btn btn-forest w-full" : "btn btn-line w-full"}
-                  aria-current={index === stepIndex ? "step" : undefined}
-                  onClick={() => go(index)}
-                >
-                  {index + 1}. {item.short}
-                </button>
-              </li>
-            ))}
-          </ol>
-
-          <div className="card mt-5">
-            <p className="m-0 font-bold text-forest">
-              {stepIndex + 1} / 4 단계
-            </p>
-            <h3 className="mt-2">{step.title}</h3>
-            <p className="mt-3">{step.guide}</p>
-            <label className="mt-4 block font-bold" htmlFor={`checklist-${step.key}`}>
-              {step.title}
-            </label>
-            <textarea
-              ref={fieldRef}
-              id={`checklist-${step.key}`}
-              className={warning ? "field field-error mt-2" : "field mt-2"}
-              name={`gyeoteon-${step.key}-hint`}
-              value={draft[step.key]}
-              placeholder={step.placeholder}
-              autoComplete="off"
-              spellCheck
-              maxLength={MAX_CHECKLIST_LENGTH}
-              aria-invalid={warning ? true : false}
-              aria-describedby={warning ? `checklist-${step.key}-warn` : undefined}
-              onChange={(event) => update(step.key, event.target.value)}
-            />
-            {warning ? (
-              <p id={`checklist-${step.key}-warn`} className="alert mt-3" role="alert">
-                {warning.message}
-              </p>
-            ) : null}
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                className="btn btn-line"
-                onClick={() => go(Math.max(0, stepIndex - 1))}
-                disabled={stepIndex === 0}
-              >
-                이전
-              </button>
-              {stepIndex < STEPS.length - 1 ? (
-                <button type="button" className="btn btn-forest" onClick={() => go(stepIndex + 1)}>
-                  다음
-                </button>
-              ) : (
-                <button type="button" className="btn btn-gold" onClick={generate}>
-                  요약표 만들기
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <button type="button" className="btn btn-gold" onClick={generate}>
-              요약표 만들기
+    <section id="builder" className="section" aria-labelledby="builder-title">
+      <div className="wrap no-print">
+        <h2 id="builder-title">나만의 안심 정리표 작성기</h2>
+        <p className="lede">
+          입력은 이 브라우저의 localStorage에만 남습니다. 서버로 전송되지 않습니다.
+        </p>
+        <p className="m-0 mt-3 font-bold" aria-live="polite">
+          {stepIndex + 1} / {STEPS.length}
+        </p>
+        <ol className="progress" aria-hidden="true">
+          {STEPS.map((item, index) => (
+            <li key={item.tab} className={index <= stepIndex ? "is-on" : ""} />
+          ))}
+        </ol>
+        <div className="step-tabs" role="tablist" aria-label="작성 단계">
+          {STEPS.map((item, index) => (
+            <button
+              key={item.tab}
+              type="button"
+              role="tab"
+              className={index === stepIndex ? "btn btn-primary" : "btn btn-quiet"}
+              aria-selected={index === stepIndex}
+              onClick={() => go(index)}
+            >
+              {item.tab}
             </button>
-            <button type="button" className="btn btn-danger" onClick={reset}>
-              이 기기의 정리 내용 삭제
+          ))}
+        </div>
+
+        <div className="panel" ref={panelRef}>
+          <h3>{step.title}</h3>
+          <p className="mt-2 text-muted">{step.guide}</p>
+          {step.fields.includes("finance") ? (
+            <Field
+              id="field-finance"
+              label="은행·보험사와 서류 위치"
+              value={draft.finance}
+              placeholder={"예: 국민은행, 서류는 안방 서랍"}
+              multiline
+              onChange={(value) => update("finance", value)}
+            />
+          ) : null}
+          {step.fields.includes("subscriptions") ? (
+            <Field
+              id="field-subscriptions"
+              label="정기구독·자동이체"
+              value={draft.subscriptions}
+              placeholder={"예: 통신 요금\n예: 영상 구독"}
+              multiline
+              onChange={(value) => update("subscriptions", value)}
+            />
+          ) : null}
+          {step.fields.includes("digital") ? (
+            <>
+              <Field
+                id="field-digital"
+                label="휴대폰·클라우드 정리 방식"
+                value={draft.digital}
+                placeholder="예: 휴대폰은 거실 서랍. 잠금 힌트는 수첩 첫 페이지. 클라우드 안내는 책상 서랍."
+                multiline
+                onChange={(value) => update("digital", value)}
+              />
+              <Field
+                id="field-pet-name"
+                label="반려동물 이름"
+                value={draft.petName}
+                onChange={(value) => update("petName", value)}
+              />
+              <Field
+                id="field-pet-species"
+                label="종류"
+                value={draft.petSpecies}
+                placeholder="예: 고양이"
+                onChange={(value) => update("petSpecies", value)}
+              />
+              <Field
+                id="field-pet-care"
+                label="돌봐 줄 사람"
+                value={draft.petCarePerson}
+                placeholder="예: 동생"
+                onChange={(value) => update("petCarePerson", value)}
+              />
+              <Field
+                id="field-vet"
+                label="동물병원 이름"
+                value={draft.vetClinic}
+                placeholder="예: 동네 동물병원"
+                onChange={(value) => update("vetClinic", value)}
+              />
+            </>
+          ) : null}
+          {step.fields.includes("message") ? (
+            <Field
+              id="field-message"
+              label="가족에게 남기는 당부"
+              value={draft.message}
+              placeholder="예: 장례는 조용히 해 주세요."
+              multiline
+              onChange={(value) => update("message", value)}
+            />
+          ) : null}
+          {warning ? (
+            <p className="alert" role="alert">
+              {warning.message}
+            </p>
+          ) : null}
+          <div className="actions">
+            <button
+              type="button"
+              className="btn btn-quiet"
+              onClick={() => go(Math.max(0, stepIndex - 1))}
+              disabled={stepIndex === 0}
+            >
+              이전
+            </button>
+            {stepIndex < STEPS.length - 1 ? (
+              <button type="button" className="btn btn-primary" onClick={() => go(stepIndex + 1)}>
+                다음
+              </button>
+            ) : (
+              <button type="button" className="btn btn-primary" onClick={complete}>
+                작성 완료
+              </button>
+            )}
+            <button type="button" className="btn btn-line" onClick={reset}>
+              전체 초기화
             </button>
           </div>
           {status ? (
@@ -228,66 +262,91 @@ export function ChecklistWidget() {
             </p>
           ) : null}
         </div>
-
-        {summary ? (
-          <div className="print-sheet card mt-6" id="print-summary">
-            <h2>정리 요약표</h2>
-            <p className="mt-3">만든 시각: {madeAt}</p>
-            <p>
-              이 표는 이 기기에서만 만들어졌습니다. 서버로 전송되지 않았습니다. 비밀번호 원문,
-              주민등록번호, 계좌번호, 카드번호는 적지 않습니다.
-            </p>
-            <table className="summary-table">
-              <caption className="sr-only">곁에온 웰다잉·중요 정보 정리 요약</caption>
-              <thead>
-                <tr>
-                  <th scope="col">구분</th>
-                  <th scope="col">적어 둔 내용</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td className="user-text">{displayCell(row.value)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="no-print mt-5 flex flex-col gap-3 sm:flex-row">
-              <button type="button" className="btn btn-forest" onClick={() => window.print()}>
-                인쇄하기
-              </button>
-              <button
-                type="button"
-                className="btn btn-gold"
-                onClick={() =>
-                  downloadFile(
-                    "gyeoteon-summary.html",
-                    buildSummaryHtml(summary, madeAt),
-                    "text/html;charset=utf-8",
-                  )
-                }
-              >
-                HTML로 저장
-              </button>
-              <button
-                type="button"
-                className="btn btn-line"
-                onClick={() =>
-                  downloadFile(
-                    "gyeoteon-summary.txt",
-                    buildSummaryText(summary, madeAt),
-                    "text/plain;charset=utf-8",
-                  )
-                }
-              >
-                텍스트로 저장
-              </button>
-            </div>
-          </div>
-        ) : null}
       </div>
+      {documentDraft ? <HandoverDocument draft={documentDraft} madeAt={madeAt} /> : null}
     </section>
+  );
+}
+
+function Field({
+  id,
+  label,
+  value,
+  placeholder,
+  multiline = false,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  placeholder?: string;
+  multiline?: boolean;
+  onChange: (value: string) => void;
+}) {
+  const invalid = Boolean(findSensitiveData(value));
+  return (
+    <div className="mt-4">
+      <label className="font-bold" htmlFor={id}>
+        {label}
+      </label>
+      {multiline ? (
+        <textarea
+          id={id}
+          className={invalid ? "field field-error" : "field"}
+          value={value}
+          placeholder={placeholder}
+          autoComplete="off"
+          aria-invalid={invalid}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : (
+        <input
+          id={id}
+          className={invalid ? "field field-error" : "field"}
+          value={value}
+          placeholder={placeholder}
+          autoComplete="off"
+          aria-invalid={invalid}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
+    </div>
+  );
+}
+
+function HandoverDocument({ draft, madeAt }: { draft: ChecklistDraft; madeAt: string }) {
+  const rows = summaryRows(draft);
+  return (
+    <article className="handover-doc wrap" id="handover-doc" aria-labelledby="handover-title">
+      <p className="kicker">곁에온</p>
+      <h2 id="handover-title">가족 안심 인계 정리표</h2>
+      <p className="mt-3">작성일: {madeAt}</p>
+      <p>
+        이 문서는 이 브라우저에서만 만들어졌습니다. 서버로 전송되지 않았습니다. 비밀번호 원문,
+        주민등록번호, 계좌번호, 카드번호는 적지 않습니다.
+      </p>
+      <table className="doc-table">
+        <caption className="sr-only">가족 안심 인계 정리표</caption>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td className="user-text">{displayCell(row.value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="sign-line">
+        <span>확인</span>
+        <span>이름 ____________________</span>
+        <span>서명 ____________________</span>
+        <span>날짜 ____________________</span>
+      </div>
+      <div className="no-print actions">
+        <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+          인쇄 / PDF로 저장
+        </button>
+      </div>
+    </article>
   );
 }

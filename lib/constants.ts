@@ -3,18 +3,39 @@ export const BRAND_ENGLISH = "GYEOTEON";
 export const GROUP_NAME = "온곁그룹";
 export const GROUP_ENGLISH = "ONGYEOT GROUP";
 
-/** Exact brand slogan. Do not paraphrase. */
+/** One-line definition shown in the hero. Do not paraphrase. */
 export const SLOGAN =
-  "소중한 사람의 내일이 당황스럽지 않도록, 오늘 미리 정리해 두는 따뜻한 준비 — 곁에온";
+  "남겨진 가족이 당황하지 않도록, 생전의 중요 기록을 한 권으로 정리합니다.";
 
 export const SITE_TITLE = "곁에온 GYEOTEON | 온곁그룹 시니어 웰다잉 정리";
 
 export const NAV_ITEMS = [
-  { href: "#compare", label: "준비의 차이" },
-  { href: "#story", label: "브랜드 이야기" },
-  { href: "#services", label: "세 가지 돌봄" },
-  { href: "#checklist", label: "정리 체험" },
-  { href: "#inquiry", label: "상담·제휴" },
+  { href: "#organize", label: "정리 항목" },
+  { href: "#builder", label: "정리표 작성" },
+  { href: "#inquiry", label: "도입 문의" },
+] as const;
+
+export const ORGANIZE_ITEMS = [
+  {
+    index: "01",
+    title: "금융·보험 위치",
+    body: "계좌번호·비밀번호 없이 이용 중인 은행·보험사 이름과 서류 보관 위치만 기록",
+  },
+  {
+    index: "02",
+    title: "정기구독·자동이체",
+    body: "통신사, OTT, 멤버십 등 해지가 필요한 정기 결제 목록",
+  },
+  {
+    index: "03",
+    title: "디지털·반려동물 인계",
+    body: "휴대폰·클라우드 정리 방식 및 반려동물 돌봄·병원 정보",
+  },
+  {
+    index: "04",
+    title: "가족에게 남기는 당부",
+    body: "장례 의향 및 가족에게 전하는 마지막 메시지",
+  },
 ] as const;
 
 export const INQUIRY_TYPES = ["상담", "제휴"] as const;
