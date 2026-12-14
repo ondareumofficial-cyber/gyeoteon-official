@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="no-print border-t-4 border-gold bg-forest text-ivory">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_0.8fr] md:py-16">
         <div>
-          <LogoLockup tone="ivory" size={56} />
+          <LogoLockup tone="dark" variant="footer" />
           <p className="mt-5 font-bold text-ivory">
             {GROUP_NAME} ({GROUP_ENGLISH})
           </p>

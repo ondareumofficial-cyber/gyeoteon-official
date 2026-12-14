@@ -25,8 +25,8 @@ export function SiteHeader() {
     <header id="top" className="site-header no-print">
       <div className="gold-bar" />
       <div className="wrap header-bar">
-        <a href="#main" className="logo-link" aria-label="곁에온 첫 화면">
-          <LogoLockup size={48} />
+        <a href="#main" className="logo-link" aria-label="곁에온 GYEOTEON, 첫 화면">
+          <LogoLockup />
         </a>
         <p className="header-group">{GROUP_NAME}({GROUP_ENGLISH})</p>
         <nav className="desk-nav" aria-label="주요 메뉴">

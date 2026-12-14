@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SITE_TITLE, SLOGAN } from "@/lib/constants";
@@ -11,6 +11,14 @@ const notoSansKr = Noto_Sans_KR({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-noto",
+  adjustFontFallback: true,
+});
+
+const notoSerifKr = Noto_Serif_KR({
+  weight: "700",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif",
   adjustFontFallback: true,
 });
 
@@ -38,7 +46,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} h-full`}>
+    <html lang="ko" className={`${notoSansKr.variable} ${notoSerifKr.variable} h-full`}>
       <body className="min-h-full antialiased">
         <a className="skip-link" href="#main">
           본문으로 건너뛰기
