@@ -1,5 +1,5 @@
 import { LogoLockup } from "@/components/logo";
-import { GROUP_ENGLISH, GROUP_NAME, NAV_ITEMS } from "@/lib/constants";
+import { GROUP_ENGLISH, GROUP_NAME, NAV_ITEMS, OFFICIAL_EMAIL, officialMailHref } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
@@ -14,6 +14,10 @@ export function SiteFooter() {
             {GROUP_NAME}의 시니어 정리 브랜드 곁에온입니다. 남겨진 가족이 생전의 중요 기록을 한 권으로
             확인하도록 돕습니다.
           </p>
+          <a className="mail-link" href={officialMailHref()}>
+            <span className="mail-label">공식 이메일</span>
+            <span className="mail-address">{OFFICIAL_EMAIL}</span>
+          </a>
         </div>
         <nav aria-label="하단 메뉴">
           <ul className="m-0 flex list-none flex-col p-0">

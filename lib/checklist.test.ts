@@ -6,7 +6,7 @@ import {
   readChecklist,
   writeChecklist,
 } from "./checklist";
-import { ORGANIZE_ITEMS, SLOGAN } from "./constants";
+import { OFFICIAL_EMAIL, officialMailHref, ORGANIZE_ITEMS, SLOGAN } from "./constants";
 import { createMemoryStorage } from "./storage";
 
 describe("checklist storage", () => {
@@ -81,6 +81,13 @@ describe("organize copy", () => {
       "디지털·반려동물 인계",
       "가족에게 남기는 당부",
     ]);
+  });
+});
+
+describe("official email", () => {
+  it("points the footer mail link at the group address", () => {
+    expect(OFFICIAL_EMAIL).toBe("ongyeot.official@gmail.com");
+    expect(officialMailHref()).toBe("mailto:ongyeot.official@gmail.com");
   });
 });
 

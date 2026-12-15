@@ -2,6 +2,11 @@ export const BRAND_NAME = "곁에온";
 export const BRAND_ENGLISH = "GYEOTEON";
 export const GROUP_NAME = "온곁그룹";
 export const GROUP_ENGLISH = "ONGYEOT GROUP";
+export const OFFICIAL_EMAIL = "ongyeot.official@gmail.com";
+
+export function officialMailHref(): string {
+  return `mailto:${OFFICIAL_EMAIL}`;
+}
 
 /** One-line definition shown in the hero. Do not paraphrase. */
 export const SLOGAN =

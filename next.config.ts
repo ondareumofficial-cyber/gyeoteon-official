@@ -32,7 +32,7 @@ const contentSecurityPolicy = [
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://script.google.com",
+  "form-action 'self' https://script.google.com mailto:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
 ].join("; ");
