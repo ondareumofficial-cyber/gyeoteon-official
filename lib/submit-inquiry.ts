@@ -15,7 +15,7 @@ import {
 } from "./throttle";
 
 export const SUCCESS_MESSAGE =
-  "문의가 접수되었습니다. 온곁그룹 곁에온에서 확인한 뒤 연락드리겠습니다.";
+  "문의가 접수되었습니다. 온곁그룹 온다름 아카이브에서 확인한 뒤 연락드리겠습니다.";
 
 export const FAILURE_MESSAGE =
   "문의를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.";

@@ -1,5 +1,5 @@
-export const BRAND_NAME = "곁에온";
-export const BRAND_ENGLISH = "GYEOTEON";
+export const BRAND_NAME = "온다름 아카이브";
+export const BRAND_ENGLISH = "ONDAREUM ARCHIVE";
 export const GROUP_NAME = "온곁그룹";
 export const GROUP_ENGLISH = "ONGYEOT GROUP";
 export const OFFICIAL_EMAIL = "ongyeot.official@gmail.com";
@@ -12,7 +12,9 @@ export function officialMailHref(): string {
 export const SLOGAN =
   "남겨진 가족이 당황하지 않도록, 생전의 중요 기록을 한 권으로 정리합니다.";
 
-export const SITE_TITLE = "곁에온 GYEOTEON | 온곁그룹 시니어 웰다잉 정리";
+export const SITE_TITLE = "온다름 아카이브 ONDAREUM ARCHIVE | 온곁그룹";
+export const SITE_DESCRIPTION =
+  "온곁그룹의 온다름 아카이브. 1인 가구와 시니어의 생전 중요 기록, 구독·자산 위치, 웰다잉 안심 정리를 한 권으로 남깁니다.";
 
 export const NAV_ITEMS = [
   { href: "#organize", label: "정리 항목" },

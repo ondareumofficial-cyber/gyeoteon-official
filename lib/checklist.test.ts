@@ -6,7 +6,14 @@ import {
   readChecklist,
   writeChecklist,
 } from "./checklist";
-import { OFFICIAL_EMAIL, officialMailHref, ORGANIZE_ITEMS, SLOGAN } from "./constants";
+import {
+  BRAND_ENGLISH,
+  BRAND_NAME,
+  OFFICIAL_EMAIL,
+  officialMailHref,
+  ORGANIZE_ITEMS,
+  SLOGAN,
+} from "./constants";
 import { createMemoryStorage } from "./storage";
 
 describe("checklist storage", () => {
@@ -88,6 +95,15 @@ describe("official email", () => {
   it("points the footer mail link at the group address", () => {
     expect(OFFICIAL_EMAIL).toBe("ongyeot.official@gmail.com");
     expect(officialMailHref()).toBe("mailto:ongyeot.official@gmail.com");
+  });
+});
+
+describe("brand name", () => {
+  it("uses the archive name in user-facing constants", () => {
+    expect(BRAND_NAME).toBe("온다름 아카이브");
+    expect(BRAND_ENGLISH).toBe("ONDAREUM ARCHIVE");
+    expect(BRAND_NAME).not.toContain("곁에온");
+    expect(BRAND_ENGLISH).not.toContain("GYEOTEON");
   });
 });
 

@@ -318,7 +318,7 @@ function HandoverDocument({ draft, madeAt }: { draft: ChecklistDraft; madeAt: st
   const rows = summaryRows(draft);
   return (
     <article className="handover-doc wrap" id="handover-doc" aria-labelledby="handover-title">
-      <p className="kicker">곁에온</p>
+      <p className="kicker">온다름 아카이브</p>
       <h2 id="handover-title">가족 안심 인계 정리표</h2>
       <p className="mt-3">작성일: {madeAt}</p>
       <p>

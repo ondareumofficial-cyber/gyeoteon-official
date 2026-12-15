@@ -1,11 +1,13 @@
-import { ORGANIZE_ITEMS, SLOGAN } from "@/lib/constants";
+import { BRAND_ENGLISH, BRAND_NAME, ORGANIZE_ITEMS, SLOGAN } from "@/lib/constants";
 
 export function HomeSections() {
   return (
     <>
       <section className="hero no-print" aria-labelledby="hero-title">
         <div className="wrap">
-          <p className="kicker">곁에온 GYEOTEON</p>
+          <p className="kicker">
+            {BRAND_NAME} {BRAND_ENGLISH}
+          </p>
           <h1 id="hero-title" className="mt-4 max-w-3xl">
             {SLOGAN}
           </h1>

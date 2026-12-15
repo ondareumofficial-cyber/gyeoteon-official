@@ -8,7 +8,7 @@ export type SensitiveFinding = {
 };
 
 const WHY =
-  "곁에온은 비밀번호 원문, 주민등록번호, 계좌번호, 카드번호를 보관하지 않습니다.";
+  "온다름 아카이브는 비밀번호 원문, 주민등록번호, 계좌번호, 카드번호를 보관하지 않습니다.";
 
 const MESSAGES: Record<SensitiveKind, string> = {
   rrn: `${WHY} 주민등록번호로 보이는 숫자가 있어 저장하거나 보내지 않습니다. 해당 숫자를 지워 주세요.`,

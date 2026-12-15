@@ -11,8 +11,8 @@ export function SiteFooter() {
             {GROUP_NAME} ({GROUP_ENGLISH})
           </p>
           <p className="mt-3 max-w-xl text-muted">
-            {GROUP_NAME}의 시니어 정리 브랜드 곁에온입니다. 남겨진 가족이 생전의 중요 기록을 한 권으로
-            확인하도록 돕습니다.
+            {GROUP_NAME}의 1인 가구·시니어 정리 플랫폼 온다름 아카이브입니다. 생전 중요 기록과 구독·자산
+            위치, 웰다잉 안심 정리를 한 권으로 남기도록 돕습니다.
           </p>
           <a className="mail-link" href={officialMailHref()}>
             <span className="mail-label">공식 이메일</span>
@@ -33,7 +33,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <p className="wrap py-5 text-muted">
-          © {GROUP_NAME}. 곁에온은 비밀번호 원문을 받지 않습니다.
+          © {GROUP_NAME}. 온다름 아카이브는 비밀번호 원문을 받지 않습니다.
         </p>
       </div>
     </footer>

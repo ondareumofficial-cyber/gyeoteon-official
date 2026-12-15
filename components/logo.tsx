@@ -1,11 +1,13 @@
+import { BRAND_ENGLISH, BRAND_NAME } from "@/lib/constants";
+
 type LogoLockupProps = {
-  /** Light page uses forest text. Dark footer uses ivory text. The accent line stays amber. */
+  /** Light page uses forest text. Dark footer uses ivory text. */
   tone?: "light" | "dark";
   variant?: "header" | "footer";
 };
 
 /**
- * Typographic family lockup: serif 곁에온, a short amber rule, tracked GYEOTEON.
+ * Typographic lockup: serif title, a short forest rule, tracked English name.
  * The words are real text so screen readers read the brand name.
  */
 export function LogoLockup({ tone = "light", variant = "header" }: LogoLockupProps) {
@@ -19,9 +21,9 @@ export function LogoLockup({ tone = "light", variant = "header" }: LogoLockupPro
 
   return (
     <span className={classes}>
-      <span className="logo-name">곁에온</span>
+      <span className="logo-name">{BRAND_NAME}</span>
       <span className="logo-rule" aria-hidden="true" />
-      <span className="logo-en">GYEOTEON</span>
+      <span className="logo-en">{BRAND_ENGLISH}</span>
     </span>
   );
 }

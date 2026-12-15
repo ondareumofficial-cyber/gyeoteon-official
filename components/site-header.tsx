@@ -24,7 +24,7 @@ export function SiteHeader() {
   return (
     <header id="top" className="site-header no-print">
       <div className="wrap header-bar">
-        <a href="#main" className="logo-link" aria-label="곁에온 GYEOTEON, 첫 화면">
+        <a href="#main" className="logo-link" aria-label="온다름 아카이브 ONDAREUM ARCHIVE, 첫 화면">
           <LogoLockup />
         </a>
         <nav className="desk-nav" aria-label="주요 메뉴">

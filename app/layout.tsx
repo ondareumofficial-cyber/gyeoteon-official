@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SITE_TITLE, SLOGAN } from "@/lib/constants";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/constants";
 import "./globals.css";
 
 const notoSansKr = Noto_Sans_KR({
@@ -24,15 +24,20 @@ const notoSerifKr = Noto_Serif_KR({
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
-  description: SLOGAN,
-  applicationName: "곁에온 GYEOTEON",
+  description: SITE_DESCRIPTION,
+  applicationName: "온다름 아카이브",
   authors: [{ name: "온곁그룹" }],
   openGraph: {
     title: SITE_TITLE,
-    description: SLOGAN,
+    description: SITE_DESCRIPTION,
     locale: "ko_KR",
     type: "website",
-    siteName: "곁에온 GYEOTEON",
+    siteName: "온다름 아카이브",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, email: false, address: false },
