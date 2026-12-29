@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, email: false, address: false },
   verification: {
+    google: "oKuMC0ETScCfiLSnXa-6yXqc46ZQnAdhg-kEw9Og60U",
     other: {
       "naver-site-verification": "659d23d89c253e343df6df334734b9f51d28cbde",
     },
