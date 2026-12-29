@@ -34,14 +34,25 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    url: "https://archive.ondareum.kr",
     locale: "ko_KR",
     type: "website",
     siteName: "온다름 아카이브",
+    images: [
+      {
+        url: "https://archive.ondareum.kr/og.png",
+        width: 1200,
+        height: 630,
+        alt: "온다름 아카이브 ONDAREUM ARCHIVE",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: ["https://archive.ondareum.kr/og.png"],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, email: false, address: false },
