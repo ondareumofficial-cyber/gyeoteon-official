@@ -23,10 +23,14 @@ const notoSerifKr = Noto_Serif_KR({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://archive.ondareum.kr"),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   applicationName: "온다름 아카이브",
   authors: [{ name: "온곁그룹" }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -41,6 +45,11 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, email: false, address: false },
+  verification: {
+    other: {
+      "naver-site-verification": "659d23d89c253e343df6df334734b9f51d28cbde",
+    },
+  },
 };
 
 export const viewport: Viewport = {
